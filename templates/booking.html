@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip | TravelGo</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+
+    <a href="{% url 'home' %}" class="logo">Travel<span>Go</span></a>
+
+    <nav class="navbar">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'destinations' %}">Destinations</a>
+        <a href="{% url 'packages' %}">Packages</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </nav>
+
+    <a href="{% url 'booking' %}" class="btn">Book Now</a>
+
+</header>
+
+
+<!-- Booking Hero -->
+<section class="booking-hero">
+
+    <div>
+        <span>START YOUR JOURNEY</span>
+        <h1>Book Your Dream Holiday</h1>
+        <p>Fill in your details and plan your next unforgettable trip.</p>
+    </div>
+
+</section>
+
+
+<!-- Booking Form -->
+<section class="booking-section">
+
+    <div class="booking-form-container">
+
+        <div class="section-heading">
+            <span>TRAVEL RESERVATION</span>
+            <h2>Complete Your Booking</h2>
+            <p>Please provide your travel details below.</p>
+        </div>
+
+        {% if success %}
+            <p>Booking submitted successfully!</p>
+        {% endif %}
+        <form action="{% url 'booking' %}" method="post">
+            {% csrf_token %}
+
+            <div class="booking-form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name"
+                        placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                        placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Select Destination</label>
+                    <select id="destination" name="destination" required>
+                        <option value="">Choose a destination</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Manali">Manali</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Kashmir">Kashmir</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Ooty">Ooty</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Travel Date</label>
+                    <input type="date" id="date" name="travel_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travellers">Number of Travellers</label>
+                    <input type="number" id="travellers" name="travellers"
+                        min="1" max="20" placeholder="Enter number of travellers" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Requirements</label>
+                <textarea id="message" name="message" rows="4"
+                    placeholder="Any special requirements?"></textarea>
+            </div>
+
+            <button type="submit" class="btn">Submit Booking</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+
+    <h2>TravelGo</h2>
+
+    <p>Your Journey, Our Responsibility.</p>
+
+    <p>© 2026 TravelGo. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
